@@ -1,0 +1,1048 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --accent: #8b5cf6;
+  --bg-rail: #eceaf5;
+  --bg-sidebar: #f5f3fa;
+  --bg-canvas: #ffffff;
+  --bg-elevated: #f1eef9;
+  --border-subtle: rgba(109, 40, 217, 0.12);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-rail: #090612;
+  --bg-sidebar: #100b21;
+  --bg-canvas: #140e2a;
+  --bg-elevated: #1c1338;
+  --border-subtle: rgba(168, 85, 247, 0.18);
+}
+
+/* Signature Obsidian-Violet Ambient Shell (FLIDE-inspired) */
+.violet-glow-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.22), transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(192, 38, 211, 0.16), transparent 42%),
+    radial-gradient(circle at 52% 0%, rgba(139, 92, 246, 0.14), transparent 40%),
+    #0b0716;
+}
+
+.btn-violet-glow {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 55%, #c026d3 100%);
+  box-shadow: 0 8px 24px -6px rgba(139, 92, 246, 0.55);
+}
+.btn-violet-glow:hover {
+  filter: brightness(1.08);
+}
+
+.deco-squircle::before {
+  border-radius: 30% !important;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbars */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+.dark .chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+}
+
+/* Animated Avatar Backgrounds */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-avatar-bg {
+  background-size: 260% 260%;
+  animation: gradientShift 5s ease infinite;
+}
+
+/* Avatar Shapes (Premium squircle & hexagon) */
+.avatar-hexagon {
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+}
+
+/* Discord Nitro-style Rotating Decoration Rings */
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+
+.deco-cosmic::before,
+.deco-aurora::before,
+.deco-fire::before,
+.deco-sakura::before,
+.deco-crown::before,
+.deco-cyber::before,
+.deco-holo::before,
+.deco-frost::before,
+.deco-ember::before,
+.deco-royal::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  padding: 2.5px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.deco-cosmic::before {
+  background: conic-gradient(from 0deg, #2aabee, #6366f1, #ec4899, #2aabee);
+  animation: ringSpin 4s linear infinite;
+}
+.deco-aurora::before {
+  background: conic-gradient(from 0deg, #10b981, #2aabee, #818cf8, #10b981);
+  animation: ringSpin 5s linear infinite;
+}
+.deco-fire::before {
+  background: conic-gradient(from 0deg, #f59e0b, #ef4444, #fb923c, #fde047, #f59e0b);
+  animation: ringSpin 3s linear infinite;
+}
+.deco-sakura::before {
+  background: conic-gradient(from 0deg, #f472b6, #e879f9, #fda4af, #f472b6);
+  animation: ringSpin 6s linear infinite;
+}
+.deco-crown::before {
+  background: conic-gradient(from 0deg, #fde047, #d97706, #fef08a, #b45309, #fde047);
+  animation: ringSpin 4.5s linear infinite;
+}
+.deco-cyber::before {
+  background: conic-gradient(from 0deg, #22d3ee, #0284c7, #a855f7, #22d3ee);
+  animation: ringSpin 2.6s linear infinite;
+}
+.deco-holo::before {
+  background: conic-gradient(from 0deg, #67e8f9, #c084fc, #fda4af, #fde047, #6ee7b7, #67e8f9);
+  animation: ringSpin 3.4s linear infinite;
+}
+.deco-frost::before {
+  background: conic-gradient(from 0deg, #e0f2fe, #38bdf8, #818cf8, #f0f9ff, #e0f2fe);
+  animation: ringSpin 5.5s linear infinite;
+}
+.deco-ember::before {
+  background: conic-gradient(from 0deg, #991b1b, #ef4444, #f97316, #fde047, #991b1b);
+  animation: ringSpin 2.8s linear infinite;
+}
+.deco-royal::before {
+  background: conic-gradient(from 0deg, #fbbf24, #7c3aed, #fde047, #4f46e5, #fbbf24);
+  animation: ringSpin 4s linear infinite;
+}
+
+/* Animated Nameplate Effects */
+@keyframes textShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.name-effect-sky,
+.name-effect-aurora,
+.name-effect-sunset,
+.name-effect-gold,
+.name-effect-crimson,
+.name-effect-emerald,
+.name-effect-cyber {
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: textShimmer 4s linear infinite;
+}
+
+.name-effect-sky {
+  background-image: linear-gradient(90deg, #38bdf8, #818cf8, #38bdf8);
+}
+.name-effect-aurora {
+  background-image: linear-gradient(90deg, #34d399, #2aabee, #a78bfa, #34d399);
+}
+.name-effect-sunset {
+  background-image: linear-gradient(90deg, #fb923c, #f472b6, #c084fc, #fb923c);
+}
+.name-effect-gold {
+  background-image: linear-gradient(90deg, #fde047, #f59e0b, #fef08a, #f59e0b, #fde047);
+}
+.name-effect-crimson {
+  background-image: linear-gradient(90deg, #fb7185, #e11d48, #f97316, #fb7185);
+}
+.name-effect-emerald {
+  background-image: linear-gradient(90deg, #6ee7b7, #10b981, #22d3ee, #6ee7b7);
+}
+.name-effect-cyber {
+  background-image: linear-gradient(90deg, #22d3ee, #818cf8, #f472b6, #22d3ee);
+}
+
+/* 10 Stylized Nickname Fonts (inspired by Signature, Gothic, Gaming & Condensed packs) */
+.nick-font-signature {
+  font-family: "Herr Von Muellerhoff", cursive;
+  font-weight: 400;
+  font-size: 1.45em;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+}
+.nick-font-jagatraya {
+  font-family: "UnifrakturMaguntia", serif;
+  font-weight: 400;
+  font-size: 1.18em;
+  letter-spacing: 0.02em;
+}
+.nick-font-hypik {
+  font-family: "Russo One", sans-serif;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-block;
+  transform: skewX(-10deg);
+}
+.nick-font-gamerock {
+  font-family: "Teko", sans-serif;
+  font-weight: 700;
+  font-size: 1.28em;
+  line-height: 0.95;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.nick-font-break {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow:
+    -2px 0 rgba(34, 211, 238, 0.45),
+    2px 0 rgba(236, 72, 153, 0.45);
+}
+.nick-font-aquiline {
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  font-size: 1.32em;
+  line-height: 0.95;
+}
+.nick-font-byron {
+  font-family: "Mr Dafoe", cursive;
+  font-weight: 400;
+  font-size: 1.26em;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+}
+.nick-font-blackside {
+  font-family: "Pirata One", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.22em;
+  letter-spacing: 0.04em;
+}
+.nick-font-sigana {
+  font-family: "Six Caps", sans-serif;
+  font-weight: 400;
+  font-size: 1.55em;
+  line-height: 0.88;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nick-font-blastimo {
+  font-family: "Antonio", sans-serif;
+  font-weight: 700;
+  font-size: 1.2em;
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow:
+    0 -3px 0 rgba(168, 85, 247, 0.35),
+    0 3px 0 rgba(56, 189, 248, 0.3);
+}
+.nick-font-ghoul {
+  font-family: "Metal Mania", "UnifrakturMaguntia", serif;
+  font-weight: 400;
+  font-size: 1.24em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow:
+    -1.5px 0 rgba(239, 68, 68, 0.8),
+    1.5px 0 rgba(255, 255, 255, 0.35),
+    0 0 12px rgba(239, 68, 68, 0.45);
+}
+.name-effect-ghoul {
+  color: #fff5f5;
+  text-shadow:
+    -2.5px 0 rgba(239, 68, 68, 0.95),
+    2.5px 0 rgba(255, 255, 255, 0.5),
+    0 0 18px rgba(220, 38, 38, 0.85),
+    0 0 34px rgba(153, 27, 27, 0.65);
+  animation: ghoulGlitch 2.8s steps(2, end) infinite;
+}
+@keyframes ghoulGlitch {
+  0%, 84%, 100% {
+    text-shadow: -2px 0 rgba(239, 68, 68, 0.92), 2px 0 rgba(255, 255, 255, 0.4), 0 0 18px rgba(220, 38, 38, 0.78);
+  }
+  87% {
+    text-shadow: -4px 1px rgba(255, 23, 68, 1), 4px -1px rgba(255, 255, 255, 0.7), 0 0 28px rgba(239, 68, 68, 0.95);
+  }
+  91% {
+    text-shadow: 3px -1.5px rgba(220, 38, 38, 1), -3px 1.5px rgba(228, 228, 231, 0.65), 0 0 24px rgba(185, 28, 28, 0.9);
+  }
+}
+
+@keyframes ghoulAuraPulse {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 32px rgba(220, 38, 38, 0.28),
+      0 0 0 1px rgba(255, 255, 255, 0.35),
+      0 0 36px -2px rgba(239, 68, 68, 0.65),
+      0 0 70px -10px rgba(185, 28, 28, 0.55);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 46px rgba(239, 68, 68, 0.4),
+      0 0 0 1.5px rgba(254, 202, 202, 0.55),
+      0 0 52px 0px rgba(239, 68, 68, 0.9),
+      0 0 92px -8px rgba(153, 27, 27, 0.78);
+  }
+}
+
+.banner-ghoul {
+  background:
+    radial-gradient(ellipse at 72% 28%, rgba(239, 68, 68, 0.72) 0%, rgba(153, 27, 27, 0.35) 32%, transparent 62%),
+    radial-gradient(ellipse at 18% 85%, rgba(220, 38, 38, 0.52) 0%, transparent 48%),
+    linear-gradient(122deg, #040102 0%, #0d0204 38%, rgba(185, 28, 28, 0.82) 50%, #090103 60%, #020102 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 4px);
+}
+.banner-steam-pink {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(244, 114, 182, 0.55), transparent 58%),
+    radial-gradient(circle at 18% 80%, rgba(192, 132, 252, 0.35), transparent 50%),
+    #070309;
+}
+.banner-cyberpunk {
+  background:
+    linear-gradient(125deg, #040b14 0%, rgba(6, 182, 212, 0.45) 45%, rgba(217, 70, 239, 0.42) 75%, #04070e 100%),
+    repeating-linear-gradient(90deg, rgba(6, 182, 212, 0.08) 0px, rgba(6, 182, 212, 0.08) 1px, transparent 1px, transparent 28px);
+}
+.banner-bloodmoon {
+  background:
+    radial-gradient(circle at 75% 40%, rgba(220, 38, 38, 0.65), transparent 44%),
+    radial-gradient(circle at 20% 80%, rgba(127, 29, 29, 0.55), transparent 52%),
+    #080305;
+}
+.banner-phantom {
+  background:
+    linear-gradient(135deg, #020806 0%, rgba(16, 185, 129, 0.35) 55%, #030b08 100%),
+    repeating-linear-gradient(0deg, rgba(16, 185, 129, 0.09) 0px, rgba(16, 185, 129, 0.09) 1px, transparent 1px, transparent 6px);
+}
+.banner-imperial {
+  background:
+    radial-gradient(circle at 70% 35%, rgba(245, 158, 11, 0.58), transparent 48%),
+    radial-gradient(circle at 18% 75%, rgba(254, 240, 138, 0.25), transparent 46%),
+    linear-gradient(120deg, #070604 0%, #161108 55%, #060504 100%);
+}
+.banner-vaporwave {
+  background:
+    radial-gradient(circle at 50% 65%, rgba(251, 146, 60, 0.55), transparent 42%),
+    linear-gradient(180deg, #120426 0%, #4c1d95 45%, #ec4899 88%, #0f0720 100%);
+}
+.banner-abyssal {
+  background:
+    radial-gradient(circle at 30% 35%, rgba(56, 189, 248, 0.45), transparent 52%),
+    radial-gradient(circle at 80% 70%, rgba(37, 99, 235, 0.42), transparent 50%),
+    #030813;
+}
+.banner-celestial {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(254, 243, 199, 0.62), transparent 46%),
+    radial-gradient(circle at 18% 82%, rgba(165, 180, 252, 0.42), transparent 50%),
+    linear-gradient(135deg, #0c0d1f 0%, #1e1b4b 55%, #17152e 100%);
+}
+.banner-monarch {
+  background:
+    radial-gradient(circle at 72% 35%, rgba(99, 102, 241, 0.62), transparent 46%),
+    radial-gradient(circle at 22% 78%, rgba(56, 189, 248, 0.42), transparent 48%),
+    linear-gradient(125deg, #02010a 0%, #110733 55%, #03010a 100%);
+}
+.banner-eclipse {
+  background:
+    radial-gradient(circle at 50% 50%, #050201 18%, rgba(249, 115, 22, 0.85) 26%, rgba(220, 38, 38, 0.38) 42%, transparent 64%),
+    linear-gradient(180deg, #070301 0%, #1c0802 100%);
+}
+.banner-toxic {
+  background:
+    radial-gradient(circle at 76% 32%, rgba(132, 204, 22, 0.62), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.32), transparent 48%),
+    repeating-linear-gradient(135deg, rgba(132, 204, 22, 0.06) 0px, rgba(132, 204, 22, 0.06) 8px, transparent 8px, transparent 16px),
+    #040802;
+}
+.banner-velvet {
+  background:
+    radial-gradient(circle at 68% 35%, rgba(251, 113, 133, 0.48), transparent 48%),
+    radial-gradient(circle at 22% 75%, rgba(136, 19, 55, 0.68), transparent 52%),
+    linear-gradient(130deg, #0d0208 0%, #2b0718 55%, #090105 100%);
+}
+.banner-borealis {
+  background:
+    linear-gradient(125deg, rgba(45, 212, 191, 0.55) 0%, rgba(16, 185, 129, 0.38) 38%, rgba(124, 58, 237, 0.48) 72%, #020810 100%),
+    radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.35), transparent 55%);
+}
+
+/* Profile Card Glowing Frames (Premium) */
+.profile-frame-neon {
+  border: 1.5px solid rgba(56, 189, 248, 0.8);
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.45), 0 0 28px -4px rgba(56, 189, 248, 0.45), 0 22px 50px -12px rgba(42, 171, 238, 0.35);
+}
+.profile-frame-gold {
+  border: 1.5px solid rgba(250, 204, 21, 0.85);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 0 30px -4px rgba(245, 158, 11, 0.5), 0 22px 50px -12px rgba(217, 119, 6, 0.38);
+}
+.profile-frame-prism {
+  border: 1.5px solid rgba(192, 132, 252, 0.85);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 0 34px -4px rgba(139, 92, 246, 0.55), 0 22px 55px -12px rgba(236, 72, 153, 0.35);
+}
+.profile-frame-cyber {
+  border: 1.5px solid rgba(34, 211, 238, 0.85);
+  box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.14), 0 0 0 1px rgba(217, 70, 239, 0.45), 0 0 34px -6px rgba(34, 211, 238, 0.55);
+}
+.profile-frame-crimson {
+  border: 1.5px solid rgba(244, 63, 94, 0.85);
+  box-shadow: inset 0 0 20px rgba(225, 29, 72, 0.14), 0 0 0 1px rgba(136, 19, 55, 0.6), 0 0 36px -6px rgba(244, 63, 94, 0.5);
+}
+.profile-frame-sakura {
+  border: 1.5px solid rgba(244, 114, 182, 0.85);
+  box-shadow: inset 0 0 20px rgba(244, 114, 182, 0.12), 0 0 0 1px rgba(192, 132, 252, 0.4), 0 0 36px -6px rgba(244, 114, 182, 0.5);
+}
+.profile-frame-eclipse {
+  border: 1.5px solid rgba(249, 115, 22, 0.85);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(220, 38, 38, 0.5), 0 0 40px -6px rgba(249, 115, 22, 0.55);
+}
+.profile-frame-kitsune {
+  border: 1.5px solid rgba(244, 63, 94, 0.85);
+  box-shadow: inset 0 0 18px rgba(255, 241, 242, 0.1), 0 0 0 1px rgba(56, 189, 248, 0.35), 0 0 38px -6px rgba(225, 29, 72, 0.55);
+}
+.profile-frame-thunder {
+  border: 1.5px solid rgba(254, 240, 138, 0.85);
+  box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.15), 0 0 0 1px rgba(56, 189, 248, 0.55), 0 0 38px -6px rgba(56, 189, 248, 0.55);
+}
+.profile-frame-obs-gold {
+  border: 1.5px solid rgba(217, 119, 6, 0.9);
+  box-shadow: inset 0 0 22px rgba(245, 158, 11, 0.14), 0 0 0 2px rgba(15, 11, 28, 0.9), 0 0 0 3px rgba(251, 191, 36, 0.45), 0 0 42px -6px rgba(217, 119, 6, 0.55);
+}
+.profile-frame-ghoul {
+  border: 1.5px solid rgba(248, 113, 113, 0.95);
+  animation: ghoulAuraPulse 3.6s ease-in-out infinite;
+  box-shadow:
+    inset 0 0 32px rgba(220, 38, 38, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 42px -2px rgba(239, 68, 68, 0.72);
+}
+.profile-frame-steam-pink {
+  border: 1.5px solid rgba(244, 114, 182, 0.85);
+  box-shadow:
+    inset 0 0 22px rgba(236, 72, 153, 0.16),
+    0 0 0 1px rgba(251, 207, 232, 0.3),
+    0 0 38px -6px rgba(236, 72, 153, 0.6);
+}
+.profile-frame-cyberpunk {
+  border: 1.5px solid rgba(6, 182, 212, 0.9);
+  box-shadow:
+    inset 0 0 24px rgba(6, 182, 212, 0.16),
+    0 0 0 1px rgba(232, 121, 249, 0.45),
+    0 0 38px -4px rgba(6, 182, 212, 0.6);
+}
+.profile-frame-bloodmoon {
+  border: 1.5px solid rgba(220, 38, 38, 0.9);
+  box-shadow:
+    inset 0 0 26px rgba(127, 29, 29, 0.28),
+    0 0 0 1px rgba(245, 158, 11, 0.35),
+    0 0 40px -4px rgba(220, 38, 38, 0.6);
+}
+.profile-frame-phantom {
+  border: 1.5px solid rgba(16, 185, 129, 0.85);
+  box-shadow:
+    inset 0 0 22px rgba(16, 185, 129, 0.18),
+    0 0 0 1px rgba(52, 211, 153, 0.35),
+    0 0 36px -4px rgba(16, 185, 129, 0.55);
+}
+.profile-frame-imperial {
+  border: 1.5px solid rgba(251, 191, 36, 0.95);
+  box-shadow:
+    inset 0 0 30px rgba(245, 158, 11, 0.18),
+    0 0 0 1px rgba(254, 240, 138, 0.55),
+    0 0 46px -4px rgba(245, 158, 11, 0.65);
+}
+.profile-frame-vaporwave {
+  border: 1.5px solid rgba(232, 121, 249, 0.88);
+  box-shadow:
+    inset 0 0 24px rgba(236, 72, 153, 0.16),
+    0 0 0 1px rgba(56, 189, 248, 0.45),
+    0 0 38px -4px rgba(217, 70, 239, 0.58);
+}
+.profile-frame-abyssal {
+  border: 1.5px solid rgba(56, 189, 248, 0.88);
+  box-shadow:
+    inset 0 0 24px rgba(14, 165, 233, 0.16),
+    0 0 0 1px rgba(224, 242, 254, 0.35),
+    0 0 38px -4px rgba(56, 189, 248, 0.55);
+}
+.profile-frame-celestial {
+  border: 1.5px solid rgba(253, 230, 138, 0.88);
+  box-shadow:
+    inset 0 0 26px rgba(254, 243, 199, 0.14),
+    0 0 0 1px rgba(165, 180, 252, 0.45),
+    0 0 40px -4px rgba(253, 230, 138, 0.55);
+}
+.profile-frame-monarch {
+  border: 1.5px solid rgba(129, 140, 248, 0.92);
+  box-shadow:
+    inset 0 0 28px rgba(79, 70, 229, 0.22),
+    0 0 0 1px rgba(56, 189, 248, 0.45),
+    0 0 42px -4px rgba(99, 102, 241, 0.65);
+}
+.profile-frame-eclipse-style {
+  border: 1.5px solid rgba(249, 115, 22, 0.92);
+  box-shadow:
+    inset 0 0 28px rgba(234, 88, 12, 0.22),
+    0 0 0 1px rgba(253, 186, 116, 0.45),
+    0 0 42px -4px rgba(249, 115, 22, 0.65);
+}
+.profile-frame-toxic {
+  border: 1.5px solid rgba(132, 204, 22, 0.92);
+  box-shadow:
+    inset 0 0 24px rgba(132, 204, 22, 0.18),
+    0 0 0 1px rgba(16, 185, 129, 0.4),
+    0 0 40px -4px rgba(132, 204, 22, 0.62);
+}
+.profile-frame-velvet {
+  border: 1.5px solid rgba(251, 113, 133, 0.85);
+  box-shadow:
+    inset 0 0 26px rgba(159, 18, 57, 0.26),
+    0 0 0 1px rgba(253, 164, 175, 0.35),
+    0 0 38px -4px rgba(225, 29, 72, 0.52);
+}
+.profile-frame-borealis {
+  border: 1.5px solid rgba(45, 212, 191, 0.9);
+  box-shadow:
+    inset 0 0 24px rgba(45, 212, 191, 0.16),
+    0 0 0 1px rgba(139, 92, 246, 0.42),
+    0 0 40px -4px rgba(45, 212, 191, 0.58);
+}
+
+/* Subtle Ambient Floating Orbs (GPU-only transform) */
+@keyframes floatOrb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -22px, 0) scale(1.06); }
+}
+.ambient-orb-1 {
+  animation: floatOrb 11s ease-in-out infinite;
+  will-change: transform;
+}
+.ambient-orb-2 {
+  animation: floatOrb 14s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+/* Steam-style Full-Page Profile Backgrounds */
+.steam-bg-obsidian {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.28), transparent 42%),
+    radial-gradient(circle at 82% 88%, rgba(192, 38, 211, 0.2), transparent 46%),
+    #0b0716;
+}
+.steam-bg-ghoul {
+  background-color: #030102;
+  background-image:
+    radial-gradient(ellipse at 10% 14%, rgba(239, 68, 68, 0.38), transparent 36%),
+    radial-gradient(ellipse at 90% 82%, rgba(185, 28, 28, 0.42), transparent 40%),
+    radial-gradient(ellipse at 50% 4%, rgba(153, 27, 27, 0.28), transparent 42%),
+    linear-gradient(128deg, rgba(220, 38, 38, 0.1) 0%, transparent 32%, transparent 68%, rgba(239, 68, 68, 0.1) 100%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 68, 68, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+.steam-bg-steam-sakura {
+  background-color: #050207;
+  background-image:
+    radial-gradient(circle at 6% 24%, rgba(236, 72, 153, 0.34), transparent 32%),
+    radial-gradient(circle at 94% 38%, rgba(244, 114, 182, 0.3), transparent 34%),
+    radial-gradient(circle at 50% 96%, rgba(192, 132, 252, 0.22), transparent 44%);
+}
+.steam-bg-cyberpunk {
+  background-color: #030912;
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(6, 182, 212, 0.3), transparent 36%),
+    radial-gradient(circle at 88% 82%, rgba(217, 70, 239, 0.26), transparent 40%),
+    linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+}
+.steam-bg-bloodmoon {
+  background-color: #060204;
+  background-image:
+    radial-gradient(circle at 82% 16%, rgba(220, 38, 38, 0.36), transparent 34%),
+    radial-gradient(circle at 12% 84%, rgba(153, 27, 27, 0.3), transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.08), transparent 55%);
+}
+.steam-bg-phantom {
+  background-color: #020805;
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(16, 185, 129, 0.24), transparent 38%),
+    radial-gradient(circle at 82% 84%, rgba(5, 150, 105, 0.2), transparent 42%),
+    linear-gradient(to right, rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+}
+.steam-bg-imperial {
+  background-color: #060503;
+  background-image:
+    radial-gradient(circle at 50% 6%, rgba(245, 158, 11, 0.32), transparent 36%),
+    radial-gradient(circle at 10% 82%, rgba(217, 119, 6, 0.22), transparent 38%),
+    radial-gradient(circle at 92% 70%, rgba(254, 240, 138, 0.14), transparent 36%),
+    linear-gradient(to right, rgba(245, 158, 11, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+}
+.steam-bg-vaporwave {
+  background-color: #0f051e;
+  background-image:
+    radial-gradient(circle at 50% 24%, rgba(236, 72, 153, 0.34), transparent 38%),
+    radial-gradient(circle at 14% 85%, rgba(56, 189, 248, 0.28), transparent 42%),
+    linear-gradient(to right, rgba(232, 121, 249, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 121, 249, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+.steam-bg-abyssal {
+  background-color: #030712;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.28), transparent 38%),
+    radial-gradient(circle at 86% 80%, rgba(30, 64, 175, 0.36), transparent 42%),
+    radial-gradient(1.5px 1.5px at 30% 40%, rgba(224, 242, 254, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 72% 28%, rgba(125, 211, 252, 0.75), transparent);
+  background-size: 100% 100%, 100% 100%, 240px 240px, 260px 260px;
+}
+.steam-bg-celestial {
+  background-color: #090a17;
+  background-image:
+    radial-gradient(circle at 50% 6%, rgba(254, 243, 199, 0.32), transparent 38%),
+    radial-gradient(circle at 12% 80%, rgba(165, 180, 252, 0.26), transparent 42%),
+    radial-gradient(circle at 88% 72%, rgba(253, 230, 138, 0.18), transparent 40%),
+    radial-gradient(1.5px 1.5px at 24% 34%, rgba(255, 251, 235, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 74% 46%, rgba(224, 231, 255, 0.75), transparent);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 230px 230px, 260px 260px;
+}
+.steam-bg-monarch {
+  background-color: #03020c;
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(99, 102, 241, 0.34), transparent 38%),
+    radial-gradient(circle at 86% 80%, rgba(56, 189, 248, 0.26), transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(76, 29, 149, 0.22), transparent 52%),
+    linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+.steam-bg-eclipse {
+  background-color: #050201;
+  background-image:
+    radial-gradient(circle at 50% 14%, rgba(249, 115, 22, 0.38), transparent 34%),
+    radial-gradient(circle at 14% 84%, rgba(220, 38, 38, 0.24), transparent 42%),
+    radial-gradient(circle at 86% 80%, rgba(245, 158, 11, 0.22), transparent 40%);
+}
+.steam-bg-toxic {
+  background-color: #030602;
+  background-image:
+    radial-gradient(circle at 16% 18%, rgba(132, 204, 22, 0.26), transparent 36%),
+    radial-gradient(circle at 86% 84%, rgba(16, 185, 129, 0.22), transparent 40%),
+    linear-gradient(to right, rgba(132, 204, 22, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(132, 204, 22, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+}
+.steam-bg-velvet {
+  background-color: #0a0207;
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(190, 18, 60, 0.32), transparent 40%),
+    radial-gradient(circle at 84% 82%, rgba(251, 113, 133, 0.2), transparent 44%),
+    radial-gradient(circle at 50% 50%, rgba(136, 19, 55, 0.24), transparent 56%);
+}
+.steam-bg-borealis {
+  background-color: #02080d;
+  background-image:
+    radial-gradient(ellipse at 18% 14%, rgba(45, 212, 191, 0.32), transparent 40%),
+    radial-gradient(ellipse at 82% 22%, rgba(124, 58, 237, 0.28), transparent 44%),
+    radial-gradient(ellipse at 50% 90%, rgba(14, 165, 233, 0.26), transparent 48%);
+}
+.steam-bg-midnight {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.22), transparent 42%),
+    radial-gradient(circle at 80% 80%, rgba(30, 64, 175, 0.26), transparent 48%),
+    #080c1a;
+}
+.steam-bg-aurora {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.28), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.26), transparent 44%),
+    radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.3), transparent 52%),
+    #07101f;
+}
+.steam-bg-cyber {
+  background-color: #090616;
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 70, 239, 0.09) 1px, transparent 1px),
+    radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.24), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(217, 70, 239, 0.24), transparent 44%);
+  background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+}
+.steam-bg-sakura {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(244, 114, 182, 0.32), transparent 42%),
+    radial-gradient(circle at 82% 82%, rgba(192, 132, 252, 0.28), transparent 45%),
+    #180a22;
+}
+.steam-bg-gold {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.28), transparent 42%),
+    radial-gradient(circle at 85% 85%, rgba(180, 83, 9, 0.26), transparent 46%),
+    #120e0a;
+}
+.steam-bg-emerald {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.3), transparent 42%),
+    radial-gradient(circle at 80% 85%, rgba(6, 78, 59, 0.38), transparent 48%),
+    #061312;
+}
+.steam-bg-crimson {
+  background:
+    radial-gradient(circle at 22% 16%, rgba(225, 29, 72, 0.32), transparent 42%),
+    radial-gradient(circle at 80% 84%, rgba(124, 58, 237, 0.24), transparent 46%),
+    #140710;
+}
+.steam-bg-stars {
+  background-color: #070512;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 65% 20%, rgba(196, 181, 253, 0.8), transparent),
+    radial-gradient(2px 2px at 80% 70%, rgba(249, 168, 212, 0.75), transparent),
+    radial-gradient(1px 1px at 35% 75%, rgba(125, 211, 252, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 50% 50%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.3), transparent 50%);
+  background-size: 220px 220px, 260px 260px, 280px 280px, 240px 240px, 200px 200px, 100% 100%;
+}
+
+/* Telegram-style Chat Wallpapers */
+.chat-wp-dots {
+  background-color: #f8fafc;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.dark .chat-wp-dots {
+  background-color: #171b24;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+}
+
+.chat-wp-grid {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, rgba(100, 116, 139, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.dark .chat-wp-grid {
+  background-color: #161a23;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+}
+
+.chat-wp-midnight {
+  background: radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.14), transparent 45%),
+              radial-gradient(circle at 80% 85%, rgba(99, 102, 241, 0.15), transparent 45%),
+              #0e131f;
+  color: #f1f5f9;
+}
+.chat-wp-aurora {
+  background: radial-gradient(circle at 12% 20%, rgba(16, 185, 129, 0.18), transparent 42%),
+              radial-gradient(circle at 85% 15%, rgba(42, 171, 238, 0.2), transparent 46%),
+              radial-gradient(circle at 50% 90%, rgba(79, 70, 229, 0.18), transparent 50%),
+              #0f172a;
+  color: #f1f5f9;
+}
+.chat-wp-sunset {
+  background: radial-gradient(circle at 15% 15%, rgba(249, 115, 22, 0.16), transparent 42%),
+              radial-gradient(circle at 85% 25%, rgba(219, 39, 119, 0.17), transparent 46%),
+              radial-gradient(circle at 50% 95%, rgba(76, 29, 149, 0.24), transparent 52%),
+              #161221;
+  color: #f8fafc;
+}
+.chat-wp-sakura {
+  background: radial-gradient(circle at 18% 22%, rgba(244, 114, 182, 0.18), transparent 44%),
+              radial-gradient(circle at 82% 78%, rgba(192, 132, 252, 0.18), transparent 44%),
+              #1b1224;
+  color: #fdf2f8;
+}
+.chat-wp-cyber {
+  background-color: #0b1120;
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.16), transparent 50%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  color: #ecfeff;
+}
+.chat-wp-ghoul {
+  background-color: #040102;
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(239, 68, 68, 0.26), transparent 42%),
+    radial-gradient(circle at 86% 84%, rgba(153, 27, 27, 0.26), transparent 44%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 5px);
+  color: #fff5f5;
+}
+.chat-wp-imperial {
+  background-color: #070604;
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(245, 158, 11, 0.16), transparent 44%),
+    radial-gradient(circle at 85% 85%, rgba(217, 119, 6, 0.12), transparent 46%);
+  color: #fffbeb;
+}
+.chat-wp-phantom {
+  background-color: #020805;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 42%),
+    linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  color: #ecfdf5;
+}
+.chat-wp-bloodmoon {
+  background-color: #070204;
+  background-image:
+    radial-gradient(circle at 80% 15%, rgba(220, 38, 38, 0.18), transparent 44%),
+    radial-gradient(circle at 20% 85%, rgba(127, 29, 29, 0.16), transparent 44%);
+  color: #fff1f2;
+}
+.chat-wp-vaporwave {
+  background-color: #10051f;
+  background-image:
+    radial-gradient(circle at 50% 10%, rgba(236, 72, 153, 0.2), transparent 44%),
+    radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.16), transparent 44%);
+  color: #fdf4ff;
+}
+.chat-wp-abyssal {
+  background-color: #030712;
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(56, 189, 248, 0.16), transparent 44%),
+    radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.16), transparent 44%);
+  color: #f0f9ff;
+}
+.chat-wp-celestial {
+  background-color: #090a17;
+  background-image:
+    radial-gradient(circle at 50% 8%, rgba(254, 243, 199, 0.18), transparent 44%),
+    radial-gradient(circle at 18% 82%, rgba(165, 180, 252, 0.16), transparent 44%);
+  color: #fffbeb;
+}
+.chat-wp-monarch {
+  background-color: #03020c;
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(99, 102, 241, 0.2), transparent 44%),
+    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.16), transparent 44%);
+  color: #eef2ff;
+}
+.chat-wp-eclipse {
+  background-color: #050201;
+  background-image:
+    radial-gradient(circle at 50% 12%, rgba(249, 115, 22, 0.22), transparent 42%),
+    radial-gradient(circle at 18% 85%, rgba(220, 38, 38, 0.16), transparent 44%);
+  color: #fff7ed;
+}
+.chat-wp-toxic {
+  background-color: #030602;
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(132, 204, 22, 0.18), transparent 44%),
+    linear-gradient(to right, rgba(132, 204, 22, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(132, 204, 22, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 30px 30px, 30px 30px;
+  color: #f7fee7;
+}
+.chat-wp-velvet {
+  background-color: #0a0207;
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(190, 18, 60, 0.22), transparent 44%),
+    radial-gradient(circle at 85% 85%, rgba(251, 113, 133, 0.14), transparent 44%);
+  color: #fff1f2;
+}
+.chat-wp-borealis {
+  background-color: #02080d;
+  background-image:
+    radial-gradient(circle at 20% 14%, rgba(45, 212, 191, 0.2), transparent 44%),
+    radial-gradient(circle at 82% 85%, rgba(124, 58, 237, 0.18), transparent 44%);
+  color: #f0fdfa;
+}
+
+/* Steam floating glyph particles (GPU-only transform + opacity) */
+@keyframes steamGlyphFloat {
+  0% { transform: translate3d(0, 12px, 0) scale(0.92) rotate(0deg); opacity: 0.2; }
+  50% { transform: translate3d(8px, -18px, 0) scale(1.1) rotate(8deg); opacity: 0.92; }
+  100% { transform: translate3d(-4px, -42px, 0) scale(0.95) rotate(-6deg); opacity: 0.18; }
+}
+.steam-glyph {
+  animation: steamGlyphFloat var(--dur, 7s) ease-in-out var(--delay, 0s) infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Mini music equalizer bars */
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+.eq-bar:nth-child(2) { animation-duration: 0.65s; animation-delay: 0.15s; }
+.eq-bar:nth-child(3) { animation-duration: 0.8s; animation-delay: 0.3s; }
+.eq-bar:nth-child(4) { animation-duration: 0.6s; animation-delay: 0.1s; }
+
+/* Confetti Burst Particles */
+@keyframes confettiFall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: 0;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: confettiFall 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Typing dots */
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+.typing-dot {
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Profile Entrance Overlays (GPU-only transform + opacity) */
+@keyframes introOverlayFade {
+  0% { opacity: 1; }
+  72% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+@keyframes introPetalFall {
+  0% { transform: translate3d(0, -15vh, 0) rotate(0deg) scale(0.9); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate3d(48px, 110vh, 0) rotate(260deg) scale(1.1); opacity: 0; }
+}
+@keyframes introGlitchFlash {
+  0% { opacity: 0.95; transform: translate3d(-4px, 0, 0); filter: contrast(1.4); }
+  16% { opacity: 0.85; transform: translate3d(5px, -2px, 0); }
+  32% { opacity: 0.95; transform: translate3d(-3px, 2px, 0); }
+  52% { opacity: 0.65; transform: translate3d(2px, 0, 0); }
+  100% { opacity: 0; transform: translate3d(0, 0, 0); }
+}
+@keyframes introScanBeam {
+  0% { transform: translate3d(0, -100%, 0); opacity: 0.9; }
+  100% { transform: translate3d(0, 120vh, 0); opacity: 0; }
+}
+.intro-overlay-fade {
+  animation: introOverlayFade 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.intro-sakura-petal {
+  animation: introPetalFall 1.15s ease-out forwards;
+  will-change: transform, opacity;
+}
+.intro-glitch-layer {
+  animation: introGlitchFlash 1.05s steps(2, end) forwards;
+  will-change: transform, opacity;
+}
+.intro-scan-beam {
+  animation: introScanBeam 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Custom Cursor Trail Particles */
+@keyframes cursorParticleFade {
+  0% { transform: translate3d(-50%, -50%, 0) scale(1); opacity: 0.95; }
+  100% { transform: translate3d(-50%, -92%, 0) scale(0.25); opacity: 0; }
+}
+@keyframes cursorRingFade {
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.45); opacity: 0.9; }
+  100% { transform: translate3d(-50%, -50%, 0) scale(1.7); opacity: 0; }
+}
+.cursor-particle {
+  pointer-events: none;
+  animation: cursorParticleFade 0.65s ease-out forwards;
+  will-change: transform, opacity;
+}
+.cursor-particle-ring {
+  pointer-events: none;
+  animation: cursorRingFade 0.6s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Subtle respect for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animated-avatar-bg,
+  .deco-cosmic::before,
+  .deco-aurora::before,
+  .deco-fire::before,
+  .deco-sakura::before,
+  .deco-crown::before,
+  .deco-cyber::before,
+  .deco-holo::before,
+  .deco-frost::before,
+  .deco-ember::before,
+  .deco-royal::before,
+  .name-effect-sky,
+  .name-effect-aurora,
+  .name-effect-sunset,
+  .name-effect-gold,
+  .name-effect-crimson,
+  .name-effect-emerald,
+  .name-effect-cyber,
+  .typing-dot,
+  .intro-overlay-fade,
+  .intro-sakura-petal,
+  .intro-glitch-layer,
+  .intro-scan-beam,
+  .cursor-particle,
+  .cursor-particle-ring,
+  .profile-frame-ghoul {
+    animation: none !important;
+  }
+}

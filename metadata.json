@@ -1,0 +1,6 @@
+{
+  "name": "Teledisc",
+  "description": "Discord serverlari va Telegram tezkor xabarlarini birlashtiruvchi zamonaviy muloqot platformasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
